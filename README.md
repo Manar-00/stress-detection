@@ -75,10 +75,11 @@ images/                               Charts used in this README
 ```
 
 ## Limitations (honest notes)
+- **No real stress dataset:** we could not find a public dataset of faces (or body language) labelled for actual stress. So every model is trained on **emotion datasets with proxy labels**: emotions like anger, fear and sadness are relabelled as "stress" during preprocessing (and DAiSEE's Frustration label in Stage 2). The models therefore detect stress-related *expressions*, not clinically measured stress. A dataset with real stress labels (for example, from physiological signals or self-reports) is the main next step.
 - **Possible identity leakage:** RAVDESS has 24 actors, and the split was random **by video**, not by actor. The same people appear in both train and test, so results on new faces will likely be lower. An actor-wise split is the right next test.
 - **Test set used for early stopping:** in the final notebook the test set was also passed as validation data, so it influenced which epoch was kept. A separate validation split would give a cleaner estimate.
 - **Frame-level accuracy:** each of the 10 frames is classified on its own. Video-level voting would be a better match for real use.
-- **Acted emotions:** RAVDESS uses actors, so real stress is subtler than these performances. Proxy labels (stress = anger, fear, sadness) are a simplification.
+- **Acted emotions:** RAVDESS uses actors, so real stress is subtler than these performances.
 
 ## Datasets
 - [FER-2013 (Kaggle)](https://www.kaggle.com/datasets/msambare/fer2013)
